@@ -1,41 +1,25 @@
-# Digital Hub, 2026
+## 2019: the problem and my service
 
-**Seven years after designing EY's IT support, I rebuilt it with AI agents. The hardest part was deciding where to leave them out.**
+EY's people work to tight client deadlines, yet one IT issue meant three or more support channels, over 30% of cases lost between teams, and the same checks again and again. In 2019 I led a team of seven to design Digital Hub, EY's IT support service: one app for every IT issue, live status on every request, and support that fixes problems before people notice them. Every script and every integration had to be written by hand, though, so manual support stayed cheaper.
 
-**Role:** UX, Product and Service Designer. **Year:** 2026, self-initiated.
+Visual: [D19-11] Support paths, 2019.
 
-## Seven years later
+## 2026: how I would solve it now
 
-In 2019 I designed Digital Hub, EY's IT support service (https://sandy.tayts.com/dh.html). In 2026 I asked how I would build it today. The journey held up; the tools behind it did not. One incident tells the story: a bad Visio update.
+Today the platforms ship their own agents and connect through standard connectors, so I went back and asked how I would build Digital Hub now. My answer starts with one question for every request: does solving it need a decision? Requests that don't run as fixed flows. Requests that do go to small agents, one per domain, each with its own tools and limits. Anything risky waits for a person's yes.
 
-## 2019
+Visual: [D26-9] Six and four.
 
-Peter's Visio won't start after an update. Digital Hub files a ticket and messages him:
+Visual: [D26-2] Architecture.
 
-> We noticed that your Visio app crashed.
-> We created a problem ticket for this issue. We are working on the solution and will notify you about the updates.
-> To continue working in the application use the virtual machine.
+## One example: a bad update
 
-Behind the scenes, Linda, an engineer, digs through the crash log, finds the bad update and writes a fix. Digital Hub holds the update, rolls the fix out to everyone else, and finally tells Peter:
-
-> We fixed the problem with your Visio update. You can start working in it now.
-
-It worked, but every integration and every script was built by hand, and manual support stayed cheaper.
+Peter's Visio crashes after an update. In 2019 Linda, the engineer, searched the crash log for the cause and wrote the fix by hand. In 2026 ServiceNow's agent does both, and Linda only says yes or no: her yes is the human in the loop.
 
 Visual: [V19-1] Ticket Trends, Crash bugs and Automated Solutions, 2019.
 
 Visual: [D19-13] A bad update, 2019.
 
-## 2026
-
-Platforms now ship their own agents and plug into each other through standard connectors. So I kept the journey and added one rule: AI only where a step needs a decision.
-
-Peter gets the same two messages, with Visio in the browser as the workaround. ServiceNow's agent does Linda's search and drafts her fix; she reviews it and says yes or no. Seven steps become three, and people touch the flow only three times: Peter switches to the browser, Linda approves, Peter rates the fix. Linda's yes is the human in the loop: nothing changes in any system without it.
-
 Visual: [D26-17] A bad update, 2026.
 
-## What I designed
-
-The journey, seen from the employee's side: people do as little as possible, and problems sort themselves out. I decided who owns each stage, what goes on the record, what Peter sees and when, and where a rule, an agent or an engineer makes the call.
-
-Every step, system and source: https://claude.ai/artifact/CS5DidDxcR4oQ1qnekNmPY
+Every step, system and source is in the technical document: https://claude.ai/artifact/CS5DidDxcR4oQ1qnekNmPY
