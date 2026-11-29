@@ -18,9 +18,15 @@ Visual: [D26-9] Six and four.
 
 ## 2026: the same crash
 
-Linda's hand work is gone. Her yes is the human in the loop: no system changes without it.
-
 Visual: [D26-17] A bad update, 2026.
+
+What changed, by the numbers on both boards:
+
+1. **The workaround.** A virtual machine became Visio in the browser.
+2. **Finding the cause.** Linda searched the crash log by hand. Now ServiceNow's agent finds it.
+3. **Writing the fix.** Linda wrote it by hand. Now the agent writes it, and Linda only says yes or no. Her yes is the human in the loop: no system changes without it.
+4. **Holding the update.** Digital Hub held it. Now Cloud Update pauses it and Intune changes the settings, both after her yes.
+5. **The middle message.** "Update held, fix underway" is gone: Peter gets two messages instead of three.
 
 See more: [D26-2] [D19-11]
 
