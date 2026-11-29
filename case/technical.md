@@ -130,7 +130,7 @@ What everyone else sees: nothing. The update reaches them after the fix, and Vis
 
 ### What I design
 
-Everything is seen from the employee's side: for them, it just sorts itself out. The first rule: people do as little as possible. Peter does nothing between the workaround and the fix; he only reads messages and keeps working. The engineer only decides, once: she approves one change that pauses the update and applies the fix. Everyone else does nothing at all. In 2019 the engineer searched Nexthink and wrote the fix by hand; in 2026 the analysis and the steps come to her ready.
+Everything is seen from the employee's side: for them, it just sorts itself out. The first rule: people do as little as possible. Peter only switches to Visio in the browser, reads two messages and rates the fix; between the workaround and the fix he does nothing. The engineer only decides, once: she approves one change that pauses the update and applies the fix. Everyone else does nothing at all. In 2019 the engineer searched Nexthink and wrote the fix by hand; in 2026 the analysis and the steps come to her ready.
 
 What that takes:
 
