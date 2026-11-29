@@ -1,25 +1,27 @@
-## 2019: the problem and my service
+## A bad update
 
-EY's people work to tight client deadlines, yet one IT issue meant three or more support channels, over 30% of cases lost between teams, and the same checks again and again. In 2019 I led a team of seven to design Digital Hub, EY's IT support service: one app for every IT issue, live status on every request, and support that fixes problems before people notice them. Every script and every integration had to be written by hand, though, so manual support stayed cheaper.
-
-Visual: [D19-11] Support paths, 2019.
-
-## 2026: how I would solve it now
-
-Today the platforms ship their own agents and connect through standard connectors, so I went back and asked how I would build Digital Hub now. My answer starts with one question for every request: does solving it need a decision? Requests that don't run as fixed flows. Requests that do go to small agents, one per domain, each with its own tools and limits. Anything risky waits for a person's yes.
-
-Visual: [D26-9] Six and four.
-
-Visual: [D26-2] Architecture.
-
-## One example: a bad update
-
-Peter's Visio crashes after an update. In 2019 Linda, the engineer, searched the crash log for the cause and wrote the fix by hand. In 2026 ServiceNow's agent does both, and Linda only says yes or no: her yes is the human in the loop.
+Peter's Visio crashes after an update. The service I designed in 2019 caught it and kept him working, but Linda, an engineer, still had to fix it by hand.
 
 Visual: [V19-1] Ticket Trends, Crash bugs and Automated Solutions, 2019.
 
+## 2019: the service
+
+EY's people work to tight client deadlines, yet one IT issue meant three or more support channels, over 30% of cases lost between teams, and the same checks again and again. I led a team of seven to design Digital Hub: one app for every IT issue, live status on every request, and support that fixes problems before people notice them. Every script and every integration was written by hand, though, so manual support stayed cheaper.
+
 Visual: [D19-13] A bad update, 2019.
 
+## 2026: one question
+
+Platforms now ship their own agents and connect through standard connectors, so I asked how I would build Digital Hub today. Every request gets one question: does solving it need a decision? Requests that don't run as fixed flows. Requests that do go to small agents, one per domain, each with its own tools and limits. Anything risky waits for a person's yes.
+
+Visual: [D26-9] Six and four.
+
+## 2026: the same crash
+
+Linda's hand work is gone. Her yes is the human in the loop: no system changes without it.
+
 Visual: [D26-17] A bad update, 2026.
+
+See more: [D26-2] [D19-11]
 
 Every step, system and source is in the technical document: https://claude.ai/artifact/CS5DidDxcR4oQ1qnekNmPY
