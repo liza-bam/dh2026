@@ -85,6 +85,14 @@ Peter gets the same two messages as in 2019, with Visio in the browser in place 
 
 Seven steps become three. The gaps between the 2019 steps were people's work: someone searching, someone writing a fix, someone sending an update. In 2026 those gaps run by themselves. ServiceNow's agent finds the cause and writes the fix in one go, so the engineer gets one question and says yes once. Peter reads two messages, and nobody else does anything.
 
+#### What changed between 2019 and 2026
+
+In 2019 Linda, the engineer, did two pieces of work by hand. She searched Nexthink's crash log to find the cause, and she wrote the fix: the steps Digital Hub then ran for Peter and everyone else.
+
+In 2026 she does neither. ServiceNow's agent reads the same crash data and the similar tickets, finds the cause and writes the fix. Linda gets one question with the answer ready, checks it and says yes or no. The work is gone; the decision stays with her.
+
+People touch the 2026 flow three times: Peter opens Visio in the browser to keep working, Linda approves the agent's fix, and Peter rates the result at the end. Only Linda's yes is a human in the loop: nothing changes a system until she approves it. Peter's rating is feedback on how it went.
+
 Visual: [D26-17] A bad update, 2026.
 
 | Stage | Who acts | Data, and where it comes from | Written to | Through |
