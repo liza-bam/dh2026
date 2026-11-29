@@ -31,9 +31,7 @@ small{font-size:13px;color:light-dark(#3f5f6b,#a9bcc3)}
 <p><strong>Role:</strong> UX, product and service designer. Service design, agent architecture.</p>
 <p><strong>Year:</strong> 2026, my own project.</p>
 <h2>Seven years later</h2>
-<p>In 2019 I designed how EY's IT support would stop a bad software update before it reached everyone. Seven years later I went back and asked: how would I build it today? The journey held up. Only the tools behind it changed.</p>
-<h2>Where it started</h2>
-<p>Digital Hub was the IT support service I designed for EY (https://sandy.tayts.com/dh.html). Its support paths already used AI: monitoring, self-healing scripts, and a check on every manual fix: can it be automated?</p>
+<p>In 2019 I designed Digital Hub, EY's IT support service (https://sandy.tayts.com/dh.html). Its support paths already used AI: monitoring, self-healing scripts, and a check on every manual fix: can it be automated? Seven years later I went back and asked: how would I build it today? The journey held up. Only the tools behind it changed.</p>
 <figure class="fig" id="D19-11"><figcaption><b><span class="fid">D19-11</span>Support paths, 2019</b><span>Designed for EY Digital Hub: automation first, a person when it fails, and every manual fix checked for automation</span></figcaption><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1290" role="img" aria-label="Support paths, 2019: monitoring and AI scripts fix problems first; when they fail, a person works a ticket, and a manual fix that can be automated becomes a new script" class="case-diagram" width="1180" height="1290">
 <defs><marker id="msu19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5d6b72"/></marker></defs>
 <rect x="20" y="20" width="700" height="730" rx="0" fill="#e3eef1" stroke="#e3eef1" stroke-width="0"/>
@@ -130,7 +128,7 @@ small{font-size:13px;color:light-dark(#3f5f6b,#a9bcc3)}
 <text x="760" y="1187" font-family="'Inter', sans-serif" font-size="16" font-weight="400" fill="#223640" text-anchor="start">fixes ask first, like a new version or a disk</text>
 <text x="760" y="1210" font-family="'Inter', sans-serif" font-size="16" font-weight="400" fill="#223640" text-anchor="start">clean-up.</text>
 </svg></figure>
-<p>A bad Visio update takes both halves of this diagram. Monitoring catches the crash, but no script can fix a bad update, so it goes to a person. Her fix becomes a script that runs for everyone else, before they hit the bug.</p>
+<p>One case runs through both halves of this diagram: a bad Visio update.</p>
 <h2>A bad update, 2019</h2>
 <p>Peter opens Visio after an update, and it won't start. Digital Hub files a ticket and sends him one message:</p>
 <blockquote>
@@ -138,13 +136,11 @@ small{font-size:13px;color:light-dark(#3f5f6b,#a9bcc3)}
 We created a problem ticket for this issue. We are working on the solution and will notify you about the updates.
 To continue working in the application use the virtual machine.</p>
 </blockquote>
-<p>He opens Visio on the virtual machine and keeps working. Behind the scenes Digital Hub finds similar tickets and calls in support. An engineer finds the cause: the new update. Digital Hub holds the update back from everyone else and runs the engineer's fix. Peter gets the second message:</p>
+<p>He opens Visio on the virtual machine and keeps working. Behind the scenes Digital Hub finds similar tickets and calls in Linda, an engineer. She searches Nexthink's crash log by hand and finds the cause: the new update. Digital Hub holds the update back, Linda writes the fix, and Digital Hub runs it for everyone who was due the update. They never see the bug. Then Peter gets the second message:</p>
 <blockquote>
 <p>We fixed the problem with your Visio update. You can start working in it now.</p>
 </blockquote>
-<p>Then the same fix reaches everyone else who was due the update. They never see the bug and never notice anything happened.</p>
 <figure class="fig" id="V19-1"><figcaption><b><span class="fid">V19-1</span>Ticket Trends, Crash bugs and Automated Solutions</b><span>The 2019 scenario, narrated: a bad Visio update caught, held back and fixed</span></figcaption><video controls preload="metadata" poster="media/crash-2019-poster.jpg" src="media/crash-2019.mp4"></video></figure>
-<figure class="fig" id="D19-12"><figcaption><b><span class="fid">D19-12</span>SW update issue and resolution, 2019</b><span>My 2019 blueprint for the same scenario: six stages, four actors, twelve steps</span></figcaption><img src="media/blueprint-2019.png" alt="2019 blueprint: Submit, Confirm, Identify, Notify, Resolve, Inform, with the customer, the Digital Hub service layer, backend systems and technical support"/></figure>
 <figure class="fig" id="D19-13"><figcaption><b><span class="fid">D19-13</span>A bad update, 2019</b><span>Seven steps; the engineer finds the cause and writes the fix by hand (red frames: work that is gone in 2026)</span></figcaption><img src="media/bad-update-2019.png" alt="A bad Visio update in 2019: Nexthink records the crash, Digital Hub opens a ticket and sends Peter to a virtual machine, finds three similar tickets and calls the engineer; she searches the crash log, finds the cause and asks Digital Hub to hold the update, then writes the fix; Digital Hub runs it, updates everyone else and tells Peter, who rates it"/></figure>
 <h2>Why it was hard</h2>
 <ul>
@@ -160,17 +156,13 @@ To continue working in the application use the virtual machine.</p>
 <li><strong>Agents get identities, like employees.</strong> Microsoft Entra Agent ID: access is agreed once.</li>
 <li><strong>Small models are cheap.</strong> About $300 a month for 10,000 employees.</li>
 </ul>
-<p>The 2019 journey works now, with one change: AI only where a step needs a decision.</p>
+<p>One rule is new in 2026: AI only where a step needs a decision.</p>
 <h2>The same journey, 2026</h2>
-<p>Peter gets the same two messages as in 2019, with Visio in the browser in place of the virtual machine. He opens it and keeps working; until the fix he has nothing else to do. Everyone else gets the fix in waves and never sees the bug.</p>
-<p>Seven steps become three. The gaps between the 2019 steps were people's work: someone searching, someone writing a fix, someone sending an update. In 2026 those gaps run by themselves. ServiceNow's agent finds the cause and writes the fix in one go, so the engineer gets one question and says yes once. Peter reads two messages, and nobody else does anything.</p>
-<h3>What changed between 2019 and 2026</h3>
-<p>In 2019 Linda, the engineer, did two pieces of work by hand. She searched Nexthink's crash log to find the cause, and she wrote the fix: the steps Digital Hub then ran for Peter and everyone else.</p>
-<p>In 2026 she does neither. ServiceNow's agent reads the same crash data and the similar tickets, finds the cause and writes the fix. Linda gets one question with the answer ready, checks it and says yes or no. The work is gone; the decision stays with her.</p>
-<p>People touch the 2026 flow three times: Peter opens Visio in the browser to keep working, Linda approves the agent's fix, and Peter rates the result at the end. Only Linda's yes is a human in the loop: nothing changes a system until she approves it. Peter's rating is feedback on how it went.</p>
+<p>Peter gets the same two messages, with Visio in the browser in place of the virtual machine. In between, the work Linda did by hand runs by itself. ServiceNow's agent reads the same crash data and the similar tickets, finds the cause and writes the fix. Linda gets one question with the answer ready, checks it and says yes or no. The work is gone; the decision stays with her. Seven steps become three.</p>
+<p>People touch the 2026 flow three times: Peter opens Visio in the browser, Linda approves the fix, and Peter rates the result. Only Linda's yes is a human in the loop: nothing changes a system until she approves it. Peter's rating is feedback.</p>
 <figure class="fig" id="D26-17"><figcaption><b><span class="fid">D26-17</span>A bad update, 2026</b><span>Three steps; ServiceNow&#x27;s agent finds the cause and writes the fix, the engineer only says yes</span></figcaption><img src="media/bad-update-2026.png" alt="A bad Visio update in 2026: Nexthink sees the crash, ServiceNow opens a ticket, Digital Hub's agent tells Peter to use Visio in the browser, ServiceNow's agent finds the cause and writes the fix, the engineer says yes, Cloud Update pauses the update, Intune changes the settings, Cloud Update updates everyone else, Digital Hub's agent tells Peter, Peter rates it and ServiceNow closes the ticket"/></figure>
 <h2>What I designed</h2>
-<p>The platforms are the parts. The journey is the design, and its first rule is that people do as little as possible. Everything is seen from the employee's side: for them, it just sorts itself out. Peter only switches to Visio in the browser, reads two messages and rates the fix. The engineer only says yes or no. Everyone else does nothing and notices nothing.</p>
+<p>The platforms are the parts. The journey is the design, and its first rule is that people do as little as possible. Everything is seen from the employee's side: for them, it just sorts itself out.</p>
 <p>What that takes:</p>
 <ul>
 <li>who owns the case at each stage, so nothing is lost between teams;</li>
@@ -178,9 +170,7 @@ To continue working in the application use the virtual machine.</p>
 <li>where a rule decides, where an agent decides and where an engineer decides;</li>
 <li>what Peter sees, and when.</li>
 </ul>
-<h2>Where AI helps</h2>
-<p>Only where a step needs a decision. In this journey that is two places: the Software agent, which talks to Peter and links the incidents, and ServiceNow's problem agent, which prepares the analysis for the engineer. Everything that changes a system waits for the engineer's yes and runs as a fixed flow.</p>
-<p>Across the ten journeys, six run as fixed flows and four need agents.</p>
+<p>In this journey AI sits in two places: the Software agent, which talks to Peter and links the incidents, and ServiceNow's problem agent, which prepares the analysis for Linda. Everything that changes a system runs as a fixed flow. Across the ten journeys, six run as fixed flows and four need agents.</p>
 <figure class="fig" id="D26-9"><figcaption><b><span class="fid">D26-9</span>Six and four</b><span>Of the ten journeys, six run as fixed flows and four go to agents</span></figcaption><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" role="img" aria-label="Six of the ten journeys need no decision and run as fixed flows; four need a decision and go to agents" class="case-diagram" width="1180" height="640">
 <defs><marker id="msp26" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5d6b72"/></marker></defs>
 <rect x="20" y="20" width="560" height="460" rx="0" fill="#f7fafb" stroke="#dce4e7" stroke-width="1.5"/>
