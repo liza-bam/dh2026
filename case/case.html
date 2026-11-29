@@ -27,11 +27,12 @@ code{font-size:15px;background:var(--panel);padding:2px 6px;border-radius:0}
 table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5;margin:16px 0 24px}th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--panel);font-weight:600}
 small{font-size:13px;color:light-dark(#3f5f6b,#a9bcc3)}
 </style></head><body><main><h1>Digital Hub, 2026</h1>
-<p><strong>IT support with AI agents. The first decision was where not to use them.</strong></p>
-<p><strong>Role:</strong> UX, product and service designer. Service design, agent architecture.</p>
-<p><strong>Year:</strong> 2026, my own project.</p>
+<p><strong>Seven years after designing EY's IT support, I rebuilt it with AI agents. The hardest decision was where to leave them out.</strong></p>
+<p><strong>Role:</strong> UX, Product and Service Designer. Service design and agent architecture.</p>
+<p><strong>Year:</strong> 2026, self-initiated.</p>
 <h2>Seven years later</h2>
-<p>In 2019 I designed Digital Hub, EY's IT support service (https://sandy.tayts.com/dh.html). Its support paths already used AI: monitoring, self-healing scripts, and a check on every manual fix: can it be automated? Seven years later I went back and asked: how would I build it today? The journey held up. Only the tools behind it changed.</p>
+<p>In 2019 I designed Digital Hub, the IT support service for EY's employees (https://sandy.tayts.com/dh.html). Even then it leaned on automation: monitoring that spotted problems early, scripts that fixed laptops on their own, and one standing question for every fix a person made by hand: could a machine do this next time?</p>
+<p>In 2026 I went back with a new question: how would I build it today? The journey held up. The tools behind it did not.</p>
 <figure class="fig" id="D19-11"><figcaption><b><span class="fid">D19-11</span>Support paths, 2019</b><span>Designed for EY Digital Hub: automation first, a person when it fails, and every manual fix checked for automation</span></figcaption><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1290" role="img" aria-label="Support paths, 2019: monitoring and AI scripts fix problems first; when they fail, a person works a ticket, and a manual fix that can be automated becomes a new script" class="case-diagram" width="1180" height="1290">
 <defs><marker id="msu19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5d6b72"/></marker></defs>
 <rect x="20" y="20" width="700" height="730" rx="0" fill="#e3eef1" stroke="#e3eef1" stroke-width="0"/>
@@ -128,49 +129,50 @@ small{font-size:13px;color:light-dark(#3f5f6b,#a9bcc3)}
 <text x="760" y="1187" font-family="'Inter', sans-serif" font-size="16" font-weight="400" fill="#223640" text-anchor="start">fixes ask first, like a new version or a disk</text>
 <text x="760" y="1210" font-family="'Inter', sans-serif" font-size="16" font-weight="400" fill="#223640" text-anchor="start">clean-up.</text>
 </svg></figure>
-<p>One case runs through both halves of this diagram: a bad Visio update.</p>
+<p>One incident shows both sides of the service: a bad Visio update.</p>
 <h2>A bad update, 2019</h2>
-<p>Peter opens Visio after an update, and it won't start. Digital Hub files a ticket and sends him one message:</p>
+<p>Peter opens Visio after an update, and it won't start. Digital Hub has already filed a ticket and sent him a message:</p>
 <blockquote>
 <p>We noticed that your Visio app crashed.
 We created a problem ticket for this issue. We are working on the solution and will notify you about the updates.
 To continue working in the application use the virtual machine.</p>
 </blockquote>
-<p>He opens Visio on the virtual machine and keeps working. Behind the scenes Digital Hub finds similar tickets and calls in Linda, an engineer. She searches Nexthink's crash log by hand and finds the cause: the new update. Digital Hub holds the update back, Linda writes the fix, and Digital Hub runs it for everyone who was due the update. They never see the bug. Then Peter gets the second message:</p>
+<p>He switches to the virtual machine and carries on. Behind the scenes, Digital Hub spots similar tickets and calls in Linda, an engineer. She digs through Nexthink's crash log and traces the problem to the new update. Digital Hub holds the update back while Linda writes the fix, then rolls the fix out to everyone still waiting for the update. None of them ever sees the bug. Last of all, Peter hears back:</p>
 <blockquote>
 <p>We fixed the problem with your Visio update. You can start working in it now.</p>
 </blockquote>
 <figure class="fig" id="V19-1"><figcaption><b><span class="fid">V19-1</span>Ticket Trends, Crash bugs and Automated Solutions</b><span>The 2019 scenario, narrated: a bad Visio update caught, held back and fixed</span></figcaption><video controls preload="metadata" poster="media/crash-2019-poster.jpg" src="media/crash-2019.mp4"></video></figure>
 <figure class="fig" id="D19-13"><figcaption><b><span class="fid">D19-13</span>A bad update, 2019</b><span>Seven steps; the engineer finds the cause and writes the fix by hand (red frames: work that is gone in 2026)</span></figcaption><img src="media/bad-update-2019.png" alt="A bad Visio update in 2019: Nexthink records the crash, Digital Hub opens a ticket and sends Peter to a virtual machine, finds three similar tickets and calls the engineer; she searches the crash log, finds the cause and asks Digital Hub to hold the update, then writes the fix; Digital Hub runs it, updates everyone else and tells Peter, who rates it"/></figure>
-<h2>Why it was hard</h2>
+<h2>Why it didn't scale</h2>
+<p>Every step was expensive to build:</p>
 <ul>
-<li>Four teams and four vendors, and every agreement negotiated again and again.</li>
+<li>Four teams and four vendors, with every agreement renegotiated again and again.</li>
 <li>Every integration written by hand.</li>
-<li>Every new case a new script.</li>
+<li>Every new case meant a new script.</li>
 </ul>
-<p>It cost so much that manual support was cheaper.</p>
-<h2>What changed</h2>
+<p>In the end, manual support was cheaper.</p>
+<h2>What's different now</h2>
 <ul>
-<li><strong>Platforms ship their own agents.</strong> ServiceNow, Nexthink, SAP Ariba and Microsoft Defender: connected, not built.</li>
-<li><strong>Standard connectors.</strong> Agents reach the systems without hand-written integrations.</li>
-<li><strong>Agents get identities, like employees.</strong> Microsoft Entra Agent ID: access is agreed once.</li>
+<li><strong>Platforms ship their own agents.</strong> ServiceNow, Nexthink, SAP Ariba and Microsoft Defender come with them, so I connect agents instead of building them.</li>
+<li><strong>Standard connectors.</strong> Agents reach other systems without custom integrations.</li>
+<li><strong>Agents have identities, like employees.</strong> With Microsoft Entra Agent ID, access is agreed once.</li>
 <li><strong>Small models are cheap.</strong> About $300 a month for 10,000 employees.</li>
 </ul>
-<p>One rule is new in 2026: AI only where a step needs a decision.</p>
+<p>So I kept the journey and added one rule: use AI only where a step needs a decision.</p>
 <h2>The same journey, 2026</h2>
-<p>Peter gets the same two messages, with Visio in the browser in place of the virtual machine. In between, the work Linda did by hand runs by itself. ServiceNow's agent reads the same crash data and the similar tickets, finds the cause and writes the fix. Linda gets one question with the answer ready, checks it and says yes or no. The work is gone; the decision stays with her. Seven steps become three.</p>
-<p>People touch the 2026 flow three times: Peter opens Visio in the browser, Linda approves the fix, and Peter rates the result. Only Linda's yes is a human in the loop: nothing changes a system until she approves it. Peter's rating is feedback.</p>
+<p>Peter gets the same two messages; only the workaround is now Visio in the browser. Everything in between changes. The work Linda did by hand now runs on its own: ServiceNow's agent reads the same crash data and similar tickets, finds the cause and drafts the fix. Linda gets a single question with the answer ready, checks it and says yes or no. The work is gone; the decision is still hers. Seven steps shrink to three.</p>
+<p>People touch the 2026 flow only three times: Peter opens Visio in the browser, Linda approves the fix, and Peter rates the result. Linda's approval is the human in the loop: nothing changes in any system until she says yes. Peter's rating is feedback.</p>
 <figure class="fig" id="D26-17"><figcaption><b><span class="fid">D26-17</span>A bad update, 2026</b><span>Three steps; ServiceNow&#x27;s agent finds the cause and writes the fix, the engineer only says yes</span></figcaption><img src="media/bad-update-2026.png" alt="A bad Visio update in 2026: Nexthink sees the crash, ServiceNow opens a ticket, Digital Hub's agent tells Peter to use Visio in the browser, ServiceNow's agent finds the cause and writes the fix, the engineer says yes, Cloud Update pauses the update, Intune changes the settings, Cloud Update updates everyone else, Digital Hub's agent tells Peter, Peter rates it and ServiceNow closes the ticket"/></figure>
 <h2>What I designed</h2>
-<p>The platforms are the parts. The journey is the design, and its first rule is that people do as little as possible. Everything is seen from the employee's side: for them, it just sorts itself out.</p>
-<p>What that takes:</p>
+<p>The platforms are the building blocks; the journey is the design. Its first rule: people do as little as possible. I designed every step from the employee's side, so that for them, problems simply sort themselves out.</p>
+<p>That meant deciding:</p>
 <ul>
-<li>who owns the case at each stage, so nothing is lost between teams;</li>
-<li>what goes into the record at each step, so nobody asks Peter twice;</li>
+<li>who owns the case at each stage, so nothing falls between teams;</li>
+<li>what each step writes to the record, so nobody asks Peter the same thing twice;</li>
 <li>where a rule decides, where an agent decides and where an engineer decides;</li>
 <li>what Peter sees, and when.</li>
 </ul>
-<p>In this journey AI sits in two places: the Software agent, which talks to Peter and links the incidents, and ServiceNow's problem agent, which prepares the analysis for Linda. Everything that changes a system runs as a fixed flow. Across the ten journeys, six run as fixed flows and four need agents.</p>
+<p>In this journey, AI appears in just two places: the Software agent, which talks to Peter and links related incidents, and ServiceNow's problem agent, which prepares the analysis for Linda. Anything that changes a system runs as a fixed, predictable flow. Across all ten journeys, six run as fixed flows and four need agents.</p>
 <figure class="fig" id="D26-9"><figcaption><b><span class="fid">D26-9</span>Six and four</b><span>Of the ten journeys, six run as fixed flows and four go to agents</span></figcaption><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" role="img" aria-label="Six of the ten journeys need no decision and run as fixed flows; four need a decision and go to agents" class="case-diagram" width="1180" height="640">
 <defs><marker id="msp26" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5d6b72"/></marker></defs>
 <rect x="20" y="20" width="560" height="460" rx="0" fill="#f7fafb" stroke="#dce4e7" stroke-width="1.5"/>
@@ -316,5 +318,5 @@ To continue working in the application use the virtual machine.</p>
 <text x="658" y="794" font-family="'Inter', sans-serif" font-size="14" font-weight="600" fill="#223640" text-anchor="start">SAP Ariba</text>
 <text x="658" y="812" font-family="'Inter', sans-serif" font-size="12" font-weight="400" fill="#3f5f6b" text-anchor="start">Buying devices not in stock</text>
 </svg></figure>
-<p>Technical document, with every step, system and source: https://claude.ai/artifact/CS5DidDxcR4oQ1qnekNmPY</p>
-<p><small>Model costs measured in the demo or assumed. Logic checked against ServiceNow, Nexthink, Microsoft, Moveworks and Salesforce in November 2026. Gartner expects over 40% of agentic AI projects to be canceled by the end of 2027 and warns about "agent washing". Digital Hub uses an agent only where a flow cannot do the job.</small></p></main></body></html>
+<p>Every step, system and source is in the technical document: https://claude.ai/artifact/CS5DidDxcR4oQ1qnekNmPY</p>
+<p><small>Model costs are measured in the demo or assumed. Platform capabilities checked against ServiceNow, Nexthink, Microsoft, Moveworks and Salesforce in November 2026. Gartner expects over 40% of agentic AI projects to be canceled by the end of 2027 and warns against "agent washing".</small></p></main></body></html>
